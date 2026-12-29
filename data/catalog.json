@@ -1,0 +1,682 @@
+{
+  "crafts": [
+    {
+      "id": "yanwei",
+      "frame": "3421:9908",
+      "name": "燕尾脊",
+      "summary": "燕尾脊是闽南特色屋顶构件，正脊两端向上扬起、末端分叉形似燕尾，又称双燕归脊，多用于祠堂、大厝与庙宇。造型灵动，兼具疏导雨水、抵御台风的作用，常搭配剪黏工艺装饰，寄托游子归乡的文化寓意。",
+      "process": "先看脊定式、量脊长，按单脊或双脊确定起翘高度与燕尾分叉尺度；备红砖、筛壳灰，备剪黏瓷片与铁丝，瓷片先按纹样分解、试排编号。砌脊座时逐层叠涩出挑，立骨扎筋拉出脊身弧线，两侧对称找正；以灰塑分层堆身、抹平脊面，修弧定尾，使两端燕尾上扬分叉、翘角起势，转角处收分顺滑不呆板；剪黏瓷片配色浸釉后逐片镶贴压实，脊堵间嵌交趾陶人物花鸟，边贴边校平；最后脊面抹平、压顶封水，与屋面瓦垄交接处勾缝封严，试水检漏并洒水养护，防止脊身开裂渗水。",
+      "video": "media/3dacf60dcdc14ac0ce607742012600e9d503a426.mp4",
+      "poster": "media/1224c394a6100aba547542bd6bcacf218df99fb4.webp",
+      "drawing": "media/1fcccb3d7b2be51edd9c7285d316463a1d281a61.webp",
+      "gallery": [
+        "media/b0b683a2288009f80f5aea4b096bb2bf48210712.webp",
+        "media/c520fa8f20dd7b1e061791c7c2a98aa24fdc8882.webp",
+        "media/848350eb770807bd14f495b13e6ed662dc6d4525.webp",
+        "media/9141080b089ab683dc0c24ced155fea5a6b1313b.webp",
+        "media/5b5b1532c382046ecab21462a2721da49665a691.webp",
+        "media/c88ac71e34b93143f7ee93f18eee185856f8d93c.webp"
+      ],
+      "cases": [
+        {
+          "id": "yanwei-1",
+          "name": "双翰苏氏大宗祠",
+          "description": "",
+          "image": "media/f6b74abfbf56a8ef3f8f81d1162471ff49d010a2.webp"
+        },
+        {
+          "id": "yanwei-2",
+          "name": "双翰连片夯土民居群",
+          "description": "",
+          "image": "media/f6b74abfbf56a8ef3f8f81d1162471ff49d010a2.webp"
+        },
+        {
+          "id": "yanwei-3",
+          "name": "翰古水利廊桥",
+          "description": "",
+          "image": "media/f6b74abfbf56a8ef3f8f81d1162471ff49d010a2.webp"
+        },
+        {
+          "id": "yanwei-4",
+          "name": "客家土楼",
+          "description": "",
+          "image": "media/f6b74abfbf56a8ef3f8f81d1162471ff49d010a2.webp"
+        },
+        {
+          "id": "yanwei-5",
+          "name": "应县木塔",
+          "description": "",
+          "image": "media/f6b74abfbf56a8ef3f8f81d1162471ff49d010a2.webp"
+        }
+      ]
+    },
+    {
+      "id": "chuding",
+      "frame": "3421:9943",
+      "name": "出丁墙",
+      "summary": "",
+      "process": "",
+      "video": "media/d3ea3b9ad569c1c2a54bdbcdc83553658583bffb.mp4",
+      "poster": "media/67f4f5d5b2dec08a43536dcf0f08294db3da693e.webp",
+      "drawing": "media/a456129cfc6d4cb7bf5247962ac2f242dd98c475.webp",
+      "gallery": [
+        "media/54bd3bf553eafd8d896bcb3f3274151b232d15b5.webp",
+        "media/5492e7f72215341e3ebe659543f82120c2115984.webp",
+        "media/84d42ba2cc5fdcef340a8476292325c875567465.webp",
+        "media/9141080b089ab683dc0c24ced155fea5a6b1313b.webp",
+        "media/5b5b1532c382046ecab21462a2721da49665a691.webp",
+        "media/c88ac71e34b93143f7ee93f18eee185856f8d93c.webp"
+      ],
+      "cases": [
+        {
+          "id": "chuding-1",
+          "name": "惠安潮乐村石厝",
+          "description": "",
+          "image": "media/2f37c9379fdab0594408ed438560dd23ac137985.webp"
+        },
+        {
+          "id": "chuding-2",
+          "name": "泉州石构民居",
+          "description": "",
+          "image": "media/4d6fb8c50af1a538b982959450423f468241f140.webp"
+        },
+        {
+          "id": "chuding-3",
+          "name": "惠安二层石楼",
+          "description": "",
+          "image": "media/723883076a54297f780521c3d96f0854361a0a31.webp"
+        },
+        {
+          "id": "chuding-4",
+          "name": "崇武古城石巷",
+          "description": "",
+          "image": "media/5f63030c0b5562ac6c5f5153849b784ec13b6663.webp"
+        },
+        {
+          "id": "chuding-5",
+          "name": "泉州石厝老墙",
+          "description": "",
+          "image": "media/0b9161957bc3df99a537d007ad2798b82c7f6a4a.webp"
+        }
+      ]
+    },
+    {
+      "id": "huachuang",
+      "frame": "3421:9978",
+      "name": "绿釉花窗",
+      "summary": "绿釉花窗是陶制施绿釉的花格窗，一块块嵌进红砖墙的窗洞拼成漏窗。翠绿釉面与胭脂红砖相映，是闽南红砖绿窗的标志配色；花格透空，通风散热，多用于围墙、山墙与朝外的窗。",
+      "process": "先取田土淘洗去砂，练泥后陈腐数日，反复揉压排除气孔；按纹样雕木模或翻石膏模，题材多为海棠、团花、万字、八角；泥片压入模内印坯成型，修坯刮平、通挖花格孔洞，孔壁修圆不留毛刺；坯体阴干至含水率一成以下，入窑素烧，温度约八百摄氏度；出窑后浸釉或浇釉，绿釉以铜呈色，釉层厚薄均匀；再入窑釉烧，温度一千一百至一千二百摄氏度，出窑检验炸釉、流釉；按窗洞排版拼装，用壳灰砂浆坐浆嵌砌，四周砖砌窗套收边。",
+      "video": "media/aa899228c1d3a00b36c70fb049efe73d6e088bb2.mp4",
+      "poster": "media/4deb5591de5d72305239017d53d23f7454175d9c.webp",
+      "drawing": "media/4d3c248af94ec9708186bcded4f597cd8016c329.webp",
+      "gallery": [
+        "media/cb4ab03751a405d6ba2989cd58cf011d45bcea44.webp",
+        "media/67be8041515e10c83c01077c83b9a43ea56a4b4a.webp",
+        "media/ed14885dde1ad5ac358a36ff6503b7bf4689c1a4.webp",
+        "media/30fe7f3989fb821317f0ae8c71fca8651e7f818d.webp",
+        "media/5b5b1532c382046ecab21462a2721da49665a691.webp",
+        "media/c88ac71e34b93143f7ee93f18eee185856f8d93c.webp"
+      ],
+      "cases": [
+        {
+          "id": "huachuang-1",
+          "name": "泉州西街古厝",
+          "description": "",
+          "image": "media/e429160f9ae1d3132df42be21c71190a10f0e357.webp"
+        },
+        {
+          "id": "huachuang-2",
+          "name": "晋江五店市街区",
+          "description": "",
+          "image": "media/30fe7f3989fb821317f0ae8c71fca8651e7f818d.webp"
+        },
+        {
+          "id": "huachuang-3",
+          "name": "石狮永宁古卫城",
+          "description": "",
+          "image": "media/ed14885dde1ad5ac358a36ff6503b7bf4689c1a4.webp"
+        },
+        {
+          "id": "huachuang-4",
+          "name": "崇武古城石巷",
+          "description": "",
+          "image": "media/67be8041515e10c83c01077c83b9a43ea56a4b4a.webp"
+        },
+        {
+          "id": "huachuang-5",
+          "name": "惠安崇武古城民居",
+          "description": "",
+          "image": "media/cb4ab03751a405d6ba2989cd58cf011d45bcea44.webp"
+        }
+      ]
+    },
+    {
+      "id": "huisu",
+      "frame": "3421:10013",
+      "name": "山墙灰塑",
+      "summary": "山墙灰塑是红砖厝大壁顶端的一层白灰浮雕，塑在马背曲脊之下、燕尾之间，题材有卷草、如意、蝙蝠、花篮、博古。白灰衬着胭脂红砖，山尖因此有了眉眼，闽南人称这处装饰为鹅头坠。",
+      "process": "先清理墙面、剔深砖缝做底，按稿定出山尖轮廓与中线；钉竹钉、扎细铁丝网，或用铜丝绑出骨架，人物瑞兽先弯出动态。配灰料，取壳灰（贝灰）加河沙、稻草纸筋，掺糯米浆、红糖增黏，密封发酵数日熟化。批底灰，草筋灰分层压实，每层不过三四厘米，干一层再上一层，堆出粗坯的起伏层次；批面灰，纸筋灰紧压底灰，用灰匙塑出卷草翻卷、花篮提梁、蝙蝠翅羽。细部用塑刀剔修，阴干防裂。最后刷白灰浆，干后以矿物颜料上色、勾线，点睛收尾。",
+      "video": "media/8ae06530bee6f01170f354c31627d2457a70f3e3.mp4",
+      "poster": "media/4fea0b321ba334e38074809e22ea8a7fd17dbeed.webp",
+      "drawing": "media/a16e7da25f7d22d10c70ffe2cbdfb4b467589a06.webp",
+      "gallery": [
+        "media/d0695174bb0b2788d9fd18befd4f3f37c799051a.webp",
+        "media/1fefcc71743e72f671b071f070a6c166151394c5.webp",
+        "media/caabad2929c385c836aef920fa019a1c0e05ef74.webp",
+        "media/23d6ddbda0a39157a656dd1bda5c52baf8477a0b.webp",
+        "media/5b5b1532c382046ecab21462a2721da49665a691.webp",
+        "media/c88ac71e34b93143f7ee93f18eee185856f8d93c.webp"
+      ],
+      "cases": [
+        {
+          "id": "huisu-1",
+          "name": "晋江梧林传统村落",
+          "description": "",
+          "image": "media/23d6ddbda0a39157a656dd1bda5c52baf8477a0b.webp"
+        },
+        {
+          "id": "huisu-2",
+          "name": "晋江紫峰里古厝",
+          "description": "",
+          "image": "media/cb67a33d716dfb3db044f211243f51231332b346.webp"
+        },
+        {
+          "id": "huisu-3",
+          "name": "泉州杨阿苗宅",
+          "description": "",
+          "image": "media/40d6fb75a315f315b884da979446ecdd2ae2456c.webp"
+        },
+        {
+          "id": "huisu-4",
+          "name": "崇武古城石巷",
+          "description": "",
+          "image": "media/c30bfcf705c6d5a6d8fc90a9ecff75018c25a22f.webp"
+        },
+        {
+          "id": "huisu-5",
+          "name": "石狮永宁古卫城",
+          "description": "",
+          "image": "media/bbb67c6b7d801a2034e29a2cabff689643cb0d7f.webp"
+        }
+      ]
+    },
+    {
+      "id": "hongwa",
+      "frame": "3421:10048",
+      "name": "红瓦屋面",
+      "summary": "南红瓦屋面以板瓦仰合叠压成垄，俗称“红瓦”“红料”，是“红砖白石”之外最醒目的第五立面。屋面取浅凹“囊”曲线，与燕尾脊、三川脊相接；靠“压七露三”搭接、壳灰夹垄与瓦钉抗风，做到不渗不漏、台风不揭。",
+      "process": "先选瓦听声分级，剔除暗裂、翘曲与欠火瓦；按屋面分中定垄、弹线定垄距，控制瓦垄压七露三，使上下瓦搭接不少于七成、露明三成，垄距随瓦宽校核。铺椽望、钉桷枝后上铺望砖，抹灰座找平，避免瓦面起伏；坐浆铺底瓦时凹面朝天、逐垄压实，再扣盖瓦凸面朝上、挤缝找齐，随铺随校垄线顺直；夹垄填灰用壳灰掺砂捣实抹平垄背，檐口出檐装瓦当与滴水、收头压边；最后钉瓦抗风、灰浆压钉，脊头与燕尾脊交接勾缝，试水检漏后养护，台风季前复查瓦钉。",
+      "video": "media/251162f06d21194ed98414f82cf6afb497dbbc84.mp4",
+      "poster": "media/ca0b28e99b8503849ddfb7f416301aa4e3ee9b30.webp",
+      "drawing": "media/ebc953ade3e7e7389cdbf63eeb8d394ec9b8a9d2.webp",
+      "gallery": [
+        "media/cf3bda61fc61a05177cfca14ede2d05d7c79bb28.webp",
+        "media/dfc7c75d90544fa291b2b74a3358d6b0ebcd7082.webp",
+        "media/2a7dd9c1d55f37fd6fbe8bf487250b5ded04a294.webp"
+      ],
+      "cases": [
+        {
+          "id": "hongwa-1",
+          "name": "晋江梧林传统村落",
+          "description": "",
+          "image": "media/f96426fd3de84a01880de41beb0d801571abb185.webp"
+        },
+        {
+          "id": "hongwa-2",
+          "name": "晋江五店市街区",
+          "description": "",
+          "image": "media/500315161a3d4efb404f666eacdaa7646795d736.webp"
+        },
+        {
+          "id": "hongwa-3",
+          "name": "南安蔡氏古民居",
+          "description": "",
+          "image": "media/f5da98f6acecc367969f8aadf8357c541f224165.webp"
+        },
+        {
+          "id": "hongwa-4",
+          "name": "泉州西街历史街区",
+          "description": "",
+          "image": "media/0a616cf0a23cc2fbf9d0a2776b8d0f18bd7b3469.webp"
+        },
+        {
+          "id": "hongwa-5",
+          "name": "金门山后民俗村",
+          "description": "",
+          "image": "media/8c163babae9e5717a6a4959f6ba3e7adc9216405.webp"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "frame": "3421:10079",
+      "title": "华东片区 · 六省一市",
+      "summary": "按129 区体系逐层下分：地理片区 → 省级地区 → 建筑文化风貌区，华东地区共 31 个风貌区。",
+      "items": [
+        {
+          "id": "3421:10149",
+          "name": "山东省",
+          "children": [
+            "鲁中",
+            "胶东",
+            "鲁西南",
+            "鲁西北"
+          ]
+        },
+        {
+          "id": "3421:10150",
+          "name": "福建省",
+          "children": [
+            "闽中",
+            "莆仙",
+            "闽西",
+            "闽东",
+            "闽南",
+            "闽北"
+          ]
+        },
+        {
+          "id": "3421:10151",
+          "name": "江苏省",
+          "children": [
+            "宁镇",
+            "徐宿",
+            "淮扬",
+            "通盐连",
+            "苏南"
+          ]
+        },
+        {
+          "id": "3421:10152",
+          "name": "安徽省",
+          "children": [
+            "皖江",
+            "江淮",
+            "皖西",
+            "皖南",
+            "皖北"
+          ]
+        },
+        {
+          "id": "3421:10153",
+          "name": "上海市",
+          "children": [
+            "沿海",
+            "淞北",
+            "冈身"
+          ]
+        },
+        {
+          "id": "3421:10154",
+          "name": "江西省",
+          "children": [
+            "赣中",
+            "赣东北",
+            "赣南",
+            "赣西北"
+          ]
+        },
+        {
+          "id": "3421:10155",
+          "name": "浙江省",
+          "children": [
+            "浙中",
+            "浙东",
+            "浙南",
+            "浙北"
+          ]
+        }
+      ]
+    },
+    {
+      "frame": "3421:10157",
+      "title": "福建省 · 六个风貌区",
+      "summary": "福建省可划分为6个文化风貌区，各风貌区下再划分民居类型。",
+      "items": [
+        {
+          "id": "3421:10187",
+          "name": "闽南风貌区",
+          "children": [
+            "竹竿厝",
+            "三合院",
+            "四合院",
+            "闽南土楼",
+            "官式大厝",
+            "惠安石厝"
+          ]
+        },
+        {
+          "id": "3421:10188",
+          "name": "闽西风貌区",
+          "children": [
+            "宁镇",
+            "宁镇",
+            "宁镇",
+            "横堂屋",
+            "九厅十八井",
+            "围龙屋",
+            "客家土楼"
+          ]
+        },
+        {
+          "id": "3421:10189",
+          "name": "闽北风貌区",
+          "children": [
+            "三进九栋",
+            "吊脚楼"
+          ]
+        },
+        {
+          "id": "3421:10190",
+          "name": "闽东风貌区",
+          "children": [
+            "三合院楼居",
+            "闽东大厝",
+            "四合院楼居",
+            "福州寨庐",
+            "平潭石厝"
+          ]
+        },
+        {
+          "id": "3421:10191",
+          "name": "闽中风貌区",
+          "children": [
+            "三进九栋",
+            "吊脚楼",
+            "土堡",
+            "大厝",
+            "堂横屋"
+          ]
+        },
+        {
+          "id": "3421:10192",
+          "name": "莆仙风貌区",
+          "children": [
+            "华侨大厝",
+            "五张间"
+          ]
+        }
+      ]
+    },
+    {
+      "frame": "3421:10194",
+      "title": "闽南风貌区",
+      "summary": "闽南风貌区共8个民居类型，按照不同民居类型进行营建技艺总结。",
+      "items": [
+        {
+          "id": "3421:10227",
+          "name": "官式大厝",
+          "children": [
+            "出丁墙",
+            "对看堵砖雕",
+            "燕尾脊"
+          ]
+        },
+        {
+          "id": "3421:10228",
+          "name": "多院落",
+          "children": [
+            "护厝",
+            "过水廊",
+            "红砖埕"
+          ]
+        },
+        {
+          "id": "3421:10229",
+          "name": "番仔洋楼",
+          "children": [
+            "洋式坡\n顶山花",
+            "券洞·西洋",
+            "绿釉花窗"
+          ]
+        },
+        {
+          "id": "3421:10230",
+          "name": "三合院",
+          "children": [
+            "吊筒",
+            "鸟踏",
+            "燕尾脊"
+          ]
+        },
+        {
+          "id": "3421:10231",
+          "name": "惠安石厝",
+          "children": [
+            "石板楼板",
+            "鼓形瓜楞",
+            "竹节窗"
+          ]
+        },
+        {
+          "id": "3421:10232",
+          "name": "四合院",
+          "children": [
+            "笼扇门",
+            "红瓦屋面",
+            "山墙灰塑"
+          ]
+        },
+        {
+          "id": "3421:10233",
+          "name": "竹竿厝",
+          "children": [
+            "六扇门",
+            "木板壁",
+            "条枳窗"
+          ]
+        },
+        {
+          "id": "3421:10234",
+          "name": "闽南土楼",
+          "children": [
+            "漏窗",
+            "版筑夯土墙",
+            "条石地面"
+          ]
+        }
+      ]
+    },
+    {
+      "frame": "3421:10236",
+      "title": "闽南官式大厝 · 六大基因",
+      "summary": "以红砖厝为标准型，向下拆到构件与做法。",
+      "items": [
+        {
+          "id": "3421:10266",
+          "name": "门窗",
+          "children": [
+            "条枳窗",
+            "闽南笼扇门",
+            "绿釉花窗"
+          ]
+        },
+        {
+          "id": "3421:10267",
+          "name": "结构",
+          "children": [
+            "对看堵砖雕",
+            "水车堵",
+            "吊筒",
+            "鸟踏",
+            "闽南剪瓷雕",
+            "山墙灰塑",
+            "柜台脚"
+          ]
+        },
+        {
+          "id": "3421:10268",
+          "name": "地面",
+          "children": [
+            "天井条\n石铺地",
+            "丁字砌\n红砖铺地"
+          ]
+        },
+        {
+          "id": "3421:10269",
+          "name": "墙体",
+          "children": [
+            "人字砌石墙",
+            "出丁墙",
+            "三顺一丁\n红砖墙"
+          ]
+        },
+        {
+          "id": "3421:10270",
+          "name": "装饰",
+          "children": [
+            "三进九栋",
+            "吊脚楼",
+            "土堡",
+            "大厝",
+            "堂横屋"
+          ]
+        },
+        {
+          "id": "3421:10271",
+          "name": "屋顶",
+          "children": [
+            "红瓦屋面",
+            "燕尾脊"
+          ]
+        }
+      ]
+    },
+    {
+      "frame": "3421:10290",
+      "title": "返回",
+      "summary": "闽南",
+      "items": [
+        {
+          "id": "3421:10292",
+          "name": "闽南风貌区",
+          "children": [
+            "竹竿厝",
+            "三合院",
+            "四合院",
+            "闽南土楼",
+            "官式大厝",
+            "惠安石厝"
+          ]
+        }
+      ]
+    },
+    {
+      "frame": "3421:10307",
+      "title": "返回",
+      "summary": "闽南",
+      "items": [
+        {
+          "id": "3421:10323",
+          "name": "闽西风貌区",
+          "children": [
+            "宁镇",
+            "宁镇",
+            "宁镇",
+            "横堂屋",
+            "九厅十八井",
+            "围龙屋",
+            "客家土楼"
+          ]
+        }
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "building-1",
+      "name": "闽南传统民居",
+      "location": "福建·华南片区",
+      "tags": "燕尾脊 / 红砖墙 / 三合院",
+      "resources": "图片数据   ·   点云数据   ·   视频数据   ·   档案数据",
+      "description": "",
+      "image": "media/dc4a04e10b8f5da8392f4c1fce325bebec1992d7.webp",
+      "frame": "3421:10324"
+    },
+    {
+      "id": "building-2",
+      "name": "徽州传统民居",
+      "location": "安徽·华东片区",
+      "tags": "马头墙 / 粉墙黛瓦 / 天井",
+      "resources": "图片数据   ·   点云数据   ·   视频数据   ·   档案数据",
+      "description": "",
+      "image": "media/f53756e89156e87527a8463ca1d569bcd23b7aac.webp",
+      "frame": ""
+    },
+    {
+      "id": "building-3",
+      "name": "晋中传统民居",
+      "location": "山西·华北片区",
+      "tags": "砖雕门楼 / 青砖墙 / 合院",
+      "resources": "图片数据   ·   点云数据   ·   视频数据   ·   档案数据",
+      "description": "",
+      "image": "media/c0ee7bf96f524365b0f9597570161e198302814f.webp",
+      "frame": ""
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-1",
+      "name": "传统建筑形态与构造研究",
+      "type": "文献资料",
+      "description": "文献资料 · 全国 · 示例文献",
+      "tags": [
+        "建筑形态 / 构造体系"
+      ],
+      "url": ""
+    },
+    {
+      "id": "doc-2",
+      "name": "闽南传统民居地域特征研究",
+      "type": "文献资料",
+      "description": "文献资料 · 福建 · 示例文献",
+      "tags": [
+        "地域特征 / 材料体系"
+      ],
+      "url": ""
+    },
+    {
+      "id": "doc-3",
+      "name": "传统建筑装饰构件识别手册",
+      "type": "文献资料",
+      "description": "文献资料 · 全国 · 示例文献",
+      "tags": [
+        "装饰构件 / 标注规则"
+      ],
+      "url": ""
+    },
+    {
+      "id": "doc-4",
+      "name": "子课题二 · 传统建筑数字基因谱系",
+      "type": "课题谱系文件",
+      "description": "课题谱系文件 · 全国 · 演示版 v1.0",
+      "tags": [
+        "子课题二 / 基因分类体系"
+      ],
+      "url": ""
+    },
+    {
+      "id": "doc-5",
+      "name": "子课题三 · 多模态证据关联谱系",
+      "type": "课题谱系文件",
+      "description": "课题谱系文件 · 全国 · 演示版 v1.0",
+      "tags": [
+        "子课题三 / 多模态关联"
+      ],
+      "url": ""
+    },
+    {
+      "id": "doc-6",
+      "name": "徽州民居 · 空间基因标注示例",
+      "type": "课题谱系文件",
+      "description": "课题谱系文件 · 安徽 · 演示版 v0.9",
+      "tags": [
+        "徽州民居 / 天井空间"
+      ],
+      "url": ""
+    }
+  ],
+  "provinces": {},
+  "pages": {}
+}

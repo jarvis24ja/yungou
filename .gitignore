@@ -1,0 +1,14 @@
+node_modules/
+.work/
+*.fig
+.DS_Store
+*.log
+*.zip
+.env*
+备份/
+发布/
+data/*.sqlite*
+*.pem
+*.key
+__pycache__/
+分享/

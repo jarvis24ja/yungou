@@ -1,0 +1,26 @@
+云构网站工作台
+
+发给访客的网址
+https://jarvis24ja.github.io/yungou/
+
+从数字基因进入
+https://jarvis24ja.github.io/yungou/#/3421:10647
+
+这台 Mac 的日常更新
+1. 双击「打开云构工作台.command」。保留弹出的终端窗口。
+2. 点「打开 Figma」，编辑《建筑院设计》中的「页面纯净版」。
+3. 在 Figma 选择 File → Save local copy，把完整 .fig 保存到这个文件夹下的「设计稿」。
+4. 确认工作台显示的文件名和时间正确，点「同步并发布」。
+5. 看到「已核对公开网站」后，点网址右侧的复制按钮即可分享。
+
+也可以保存好副本后直接双击「一键发布到 GitHub.command」。
+只看效果请点「仅同步预览」。已在本机预览好时可以点「发布当前预览」。
+遇到访问问题可点「生成访客包」，再点「下载访客包」。解压后打开 Yungou.html。
+08 仅用来更新原来的 chatgpt.site 旧网址。
+
+团队工具和代码下载
+https://github.com/jarvis24ja/yungou/archive/refs/heads/main.zip
+
+新电脑先安装 Node.js 22.15 或更新版本，发布还需要 Git、GitHub CLI 和仓库写入权限。
+完整步骤、数据库、授权、排错、版本恢复请双击「00 使用说明.html」。
+请勿把你自己的整个工作目录发给他人，里面可能有完整设计稿和本机数据。

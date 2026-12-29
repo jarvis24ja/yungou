@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云构 · 工作台、网站发布与后端对接手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193332;background:#f6f8f7;font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}header{background:#031312;color:white}header>div,main{max-width:1170px;margin:auto;padding:44px 5%}header h1{font-size:clamp(28px,4vw,46px);letter-spacing:.02em;line-height:1.22;margin:18px 0}header p{color:#c1dbd5;margin:12px 0}header small,h2 small{letter-spacing:.12em;color:#1cccc0;font-weight:600}header a{display:inline-block;padding:8px 22px;margin:12px 10px 0 0;color:#041210;background:#53efd1;text-decoration:none;border-radius:8px;font-weight:600}header a+a{color:#c6f8ef;background:transparent;border:1px solid #2f7164}main{display:grid;grid-template-columns:192px minmax(0,1fr);gap:5%}nav{position:sticky;top:22px;align-self:start}nav a{display:block;border-bottom:1px solid #dee7e4;font-size:14px;padding:9px 2px;text-decoration:none}a{color:#00685f;text-underline-offset:3px}article{min-width:0}section{margin:0 0 46px;scroll-margin:26px}h2{font-size:27px;line-height:1.5;margin:0 0 16px;border-bottom:2px solid #174f47;padding-bottom:8px}h2 small{color:#007367;font-size:15px;margin-right:16px}h3{font-size:19px;line-height:1.5;margin:24px 0 10px}p{margin:.55em 0}b,strong{color:#0b4a41}ul,ol{padding-left:22px}li{margin:6px 0}code,pre{font:14px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}code{background:#deebe7;color:#0e574f;padding:2px 4px;border-radius:4px}pre{color:#dcf7ed;background:#09201e;border-radius:10px;white-space:pre-wrap;padding:18px 20px}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;background:white}td,th{padding:10px 12px;text-align:left;border-bottom:1px solid #dce6e1;vertical-align:top;overflow-wrap:anywhere}th{color:#1f564b;background:#e2efea}td:first-child{width:30%;font-weight:500;color:#14493f}aside{padding:12px 18px;border-left:3px solid #008c80;background:#e6f4ef;margin:16px 0}footer{color:#54746e;border-top:1px solid #b6d0c7;padding-top:16px;font-size:14px}.detail{font-size:14px;color:#55726b}
+@media(max-width:760px){main{display:block}nav{position:relative;top:0;margin-bottom:34px}nav a{display:inline-block;margin-right:10px}header>div,main{padding:24px 5%}td,th{padding:7px}table{font-size:13px}h2{font-size:23px}}
+@media print{nav,header a{display:none}header,body,pre,aside{background:white;color:black}header small,header p{color:#333}main{display:block;padding:0}header>div{padding:0 0 20px}body,td,th,code,pre{font-size:10pt}h2,h3{break-after:avoid}tr,pre,aside{break-inside:avoid}section{margin-bottom:22px}}
+article a,td,code{overflow-wrap:anywhere}nav{max-height:calc(100vh - 40px);overflow:auto}@media(max-width:760px){nav{max-height:none}}
+</style>
+</head>
+<body>
+<header><div><small>YUNGOU　/　云构　　工作台手册 2.0</small>
+<h1>工作台、网站发布与后端对接</h1>
+<p>对应《建筑院设计》中的「页面纯净版」。首版含 33 张业务画板，覆盖建筑谱系、数字基因、营造技艺和智能问答。</p>
+<a href="https://jarvis24ja.github.io/yungou/" target="_blank" rel="noopener">打开公开网站 ↗</a><a href="site/index.html" target="_blank">本机预览</a><a href="页面索引.html">查看全部画板</a></div></header>
+<main><nav>
+<a href="#studio">工作台快速上手</a><a href="#team">下载与协作</a><a href="#start">01　打开与启动</a>
+<a href="#tour">02　按原型走一遍</a>
+<a href="#update">03　同步 Figma</a>
+<a href="#local">04　修订本地内容</a>
+<a href="#demo">05　试用数据库</a>
+<a href="#api">06　接入真实后端</a>
+<a href="#fields">07　接口和字段</a>
+<a href="#map">08　地图配置</a>
+<a href="#release">09　部署和交接</a>
+<a href="#help">10　常见问题</a>
+</nav><article>
+<section id="studio"><h2>工作台快速上手</h2>
+<p><b>访客打开</b>　<a href="https://jarvis24ja.github.io/yungou/">https://jarvis24ja.github.io/yungou/</a>，也可以<a href="https://jarvis24ja.github.io/yungou/#/3421:10647">直达数字基因</a>。无需安装软件或登录 GitHub。网站由 GitHub Pages 托管，关掉工作台后仍可访问。请把这个链接发给之前在旧站遇到拦截的朋友。</p>
+<ol>
+<li>在新文件夹双击 <b>打开云构工作台.command</b>。浏览器会打开本机工作台。保持终端运行，任务全部完成后按 Control + C 退出。地址含 127.0.0.1，每次启动端口可能不同。</li>
+<li>点「打开 Figma」进入<a href="https://www.figma.com/design/wNGzuzuKk2CZiPRltjMUAe/?node-id=3421-9673">建筑院设计</a>，在「页面纯净版」修改。点工作台的「打开目录」查看保存位置。</li>
+<li>从 Figma 选择 <b>File → Save local copy</b>，等图片和视频完整下载，保存到新文件夹里的 <b>设计稿</b>。可以另存带日期的文件，工作台按修改时间选取最新的一份。核对文件名、时间和大小。</li>
+<li>点 <b>同步并发布</b>。程序会导入副本、生成备份、校验画板和素材、构建网页、比对远端、提交变更并匿名检查公开首页和版本。运行中请暂停其他导入操作，点「展开详情」查看进度。</li>
+<li>看到「已核对公开网站」后，点击公开网址右侧的复制图标并分享。也可以直接双击 <b>一键发布到 GitHub.command</b>，它会完成同样的完整副本发布流程。</li>
+</ol>
+<table><tr><th>其他入口</th><th>用途</th></tr>
+<tr><td>仅同步预览</td><td>导入并检查最新副本，只更新本机。点「查看预览」或右上方「预览网站」。只打开预览不会重新读取 Figma。</td></tr>
+<tr><td>发布当前预览</td><td>直接从本机源码、data 和 site/config.js 重建并提交。适合预览后发布、手改数据或重试上传。跳过副本导入。新增的业务脚本源码要单独经 Git 提交。</td></tr>
+<tr><td>检查上线</td><td>匿名读取 GitHub Pages 版本和首页。显示的是最近一次检查结果。若浏览器有旧缓存，刷新后再查看。</td></tr>
+<tr><td>生成访客包</td><td>打包本机当前版本，完成后可直接下载 ZIP。也能在「分享」子目录找到。访客解压后双击 Yungou.html，地图需联网。</td></tr>
+<tr><td>云端文字（可选）</td><td>仅当没有改变结构且只改了文字时使用。按现有画板与图层 ID 匹配，读取 Figma 云端的 characters 字段，重建目录与网页。不会更新排版、字号、图片、动画或跳转。建议先点「仅同步预览」，检查长文字，再点「发布当前预览」。组件匹配失败时改用完整副本。</td></tr></table>
+<p>常规流程只需保存 .fig，无需 Figma 令牌。使用「云端文字」时，在本人 Figma 设置的 Security 页面创建只读个人令牌，只授予 <code>file_content:read</code>，在本机工作台临时输入。令牌随本次请求传入本地进程再发给 Figma，不写入仓库或配置文件。切勿发给其他人。若遇到 403 或 429，检查原稿访问权限、有效期与请求频次，或使用完整副本。导入云端改动后需要重新保存 .fig 才能继续完整同步。参考 <a href="https://developers.figma.com/docs/rest-api/authentication/">Figma 官方授权说明</a>和<a href="https://developers.figma.com/docs/rest-api/rate-limits/">调用限额</a>。</p>
+<aside>修改范围和兼容条件见第 03 节。完整副本是默认流程，Figma 的云端自动保存不会触发自动发布。更新后的网站保持同一网址。未配置生产后端时展示随项目打包的样例数据。</aside>
+</section>
+<section id="team"><h2>给同事下载与协作</h2>
+<p><a href="https://github.com/jarvis24ja/yungou">GitHub 仓库</a>　·　<a href="https://github.com/jarvis24ja/yungou/archive/refs/heads/main.zip">下载工作台和网站源码 ZIP</a>　·　<a href="https://github.com/jarvis24ja/yungou/actions">查看部署记录</a></p>
+<ol><li>解压整个 ZIP。只浏览页面可直接双击「01 打开网站.html」。不需要开发工具。下载版有页面数据和轻量视频，没有完整 .fig、签名私钥、本机依赖、备份或 SQLite 数据库。</li>
+<li>运行工作台需安装 <a href="https://nodejs.org/zh-cn/download">Node.js</a> 22.15 或更新的 LTS 版本及 npm。Mac 双击「打开云构工作台.command」，Windows 双击「启动云构工作台.cmd」。首次打开需要联网安装依赖。也可在项目根目录依次执行 <code>npm ci</code> 和 <code>npm run studio</code>。若未自动打开，可复制终端显示的本机网址。</li>
+<li>完整同步需要原稿的访问和导出权限。请在 Figma 里单独分享原稿，设计人员将新副本放到自己这份工具的「设计稿」目录。没有原稿也可以预览、联调和生成访客包。</li>
+<li>要更新公开站，安装 <a href="https://git-scm.com/downloads">Git</a>、<a href="https://cli.github.com/">GitHub CLI</a> 和 curl。由仓库所有者在 <a href="https://github.com/jarvis24ja/yungou/settings/access">Settings → Collaborators</a> 邀请可信人员，接受邀请后使用本人账号。点「登录 GitHub」，用显示的代码在 <a href="https://github.com/login/device">GitHub 官方设备授权页</a> 授权 GitHub CLI。也可执行 <code>npm run github:login</code>。已登录的本机无须重复操作。只读用户下载后可以本机使用。</li>
+<li>工作台固定指向 <code>jarvis24ja/yungou</code>。协作前先下载最新版本。若提示仓库已有其他版本，请保留自己改动的 .fig 和 overrides，下载最新 ZIP 后对照合并，先预览再发布。不要直接覆盖同事的更新。</li></ol>
+<p><b>保留哪些文件</b>　桌面新目录含原始副本、原视频、源码、工作台、依赖和说明。可以单独移动整个目录。先检查旧目录中是否有后来另存的新稿、数据库、备份或私有配置，仅在确认已备份后自行清理旧目录。勿删除系统安装的 Node.js、Git、GitHub CLI 或个人账号凭据。请勿把自己的整个桌面工作目录发给同事。</p>
+</section>
+<section id="start"><h2><small>01</small>第一次打开</h2>
+<p><b>分享网址</b>　<a href="https://jarvis24ja.github.io/yungou/" target="_blank" rel="noopener">https://jarvis24ja.github.io/yungou/</a></p><p>网站已设为公开。部分网络可能遇到平台拦截，见第 10 节。关闭本机终端、电脑休眠或关机都不影响线上版。可在网站内进入目标页面，复制浏览器地址栏中的整条地址给他人。清屏、地图拖动和缩放在当前页面生效。</p><p>在桌面进入「云构网站工作台」，双击 <b>01 打开网站.html</b>。首次看到的是全国地图。请保留整个文件夹的目录结构，图片和视频放在 <code>site/media</code> 中。</p>
+<table><tr><th>你的目的</th><th>双击的文件及效果</th></tr>
+<tr><td><b>一键更新线上网站</b></td><td>将完整的 .fig 保存到本文件夹下的「设计稿」，再双击 <b>一键发布到 GitHub.command</b>。会直接更新大家访问的同一网址。<a href="#online">查看操作与撤回</a>。</td></tr>
+<tr><td>网址打不开时发给访客</td><td>双击 <b>09 生成访客分享包.command</b>。在「分享」的新版本子目录内找到 <b>云构访客版.zip</b>。请对方在电脑上解压，双击 <code>Yungou.html</code>。不要发送整个开发目录。</td></tr>
+<tr><td>打开或分享已发布的网站</td><td><b>07 打开线上网站.html</b>。浏览器打开后直接复制地址即可。</td></tr>
+<tr><td>直接看效果</td><td><b>01 打开网站.html</b> 或 <a href="site/index.html">site/index.html</a>。无需安装软件。在线底图需要网络，推荐用上方的分享网址或 02 查看。</td></tr>
+<tr><td>使用在线地图、调接口</td><td><b>02 启动本地网站.command</b>。自动打开本机网址，默认 <code>http://127.0.0.1:5193/</code>。端口占用时使用下一个空闲端口。</td></tr>
+<tr><td>更新一次设计稿</td><td><b>03 一键同步设计稿.command</b>。读取最新本地 .fig，重建后直接打开静态网站。</td></tr>
+<tr><td>边改设计边预览</td><td><b>04 自动同步预览.command</b>。启动预览并监视「设计稿」目录，保存新版副本后自动构建和刷新。</td></tr>
+<tr><td>生成独立发布包</td><td><b>06 生成网站发布包.command</b>。重建本机网页、压缩视频，生成新的静态发布目录。见第 09 节。</td></tr>
+<tr><td>验证数据库请求</td><td><b>05 数据库联调.command</b>。启动独立的 SQLite 示例，默认端口 5194。不会修改真实接口配置。</td></tr>
+</table>
+<p>02、04、05 运行时请保留对应的终端窗口。用完在终端按 <b>Control + C</b> 结束。服务只监听本机。手机端布局可通过电脑浏览器的响应式设备模式预览。</p>
+<aside>本机已备好构建依赖。迁移时先解压压缩包。单看网站可直接打开 HTML。重新构建需要支持 Zstandard 的 Node.js 22.15 或更新的 LTS 版本，首次在项目根目录执行 <code>npm ci</code>。Windows 用户可用下文对应的 npm 命令。</aside>
+</section>
+<section id="tour"><h2><small>02</small>按设计稿走一遍</h2>
+<p>电脑端点击导航右上角头像，手机点「☰」，都能调出页面导航。也可用 <a href="页面索引.html">页面索引</a> 逐张打开。浏览器前进、后退和复制带 <code>#/</code> 的地址均可使用。</p>
+<h3>建筑谱系 · 7 张画板</h3>
+<p>进入<a href="site/index.html#/3421:9862" target="_blank">全国总览</a>。在地图空白处按住拖动，滚轮或双指缩放，也可用左下角加减号和复位。点击省域或「选省」。点福建进入风貌区卡片，点闽南进入分区地图，点击闽西和闽南可以切换。悬停闽南中心圆，点「四合院」进入村落详情。</p>
+<p>点击全国页大标题进入福建近景，「清屏显示」只收起导航和页面文字，原处再按一次即可恢复。清屏不切换页面，保留当前地图位置、缩放和可点击区域。底图自带的地名与来源标注会保留。泉州、厦门、漳州连接闽南，龙岩连接闽西。其余地市在缺少独立档案时提供返回福建风貌区的入口。省级详情按行政区代码读取，已有安徽和山西的建筑示例。没有档案时显示空状态。</p>
+<h3>营造技艺 · 10 张画板</h3>
+<p>进入<a href="site/index.html#/3421:9794" target="_blank">营造技艺</a>，依次点「华东 → 福建省 → 闽南风貌区 → 官式大厝」。电脑端悬停中心圆，展开周围的小圆。点「屋顶」周围的「燕尾脊」或「红瓦屋面」。手机直接点分组标签。详情可以播放视频、滚动工艺流程、放大图纸、切换案例、排序和查看建筑。按 Esc 关闭弹层。</p>
+<p>交付保留设计中的案例和媒体。原稿的「出丁墙」介绍和流程沿用了燕尾脊文字，这两项显示待补充。列表按实际返回条数计数，原稿里重复使用的示例缩略图和部分占位标签需由资料团队核实。没有独立档案的小圆圈只给出短暂文字提示。「更多」仍会显示可选内容。</p>
+<h3>数字基因 · 4 张画板</h3>
+<p>从<a href="site/index.html#/3421:10557" target="_blank">基因库概览</a>进入基因标注库，输入「闽南」或按资源类型、地区筛选。选中资源后在预览中打开摘要。再切到建筑实例库，搜索「徽州」、重置、点第一张闽南传统民居卡片打开燕尾脊图文。现有 6 条文献和 3 个建筑用于演示，原文文件、BIM 和点云需另接数据源。</p>
+<h3>智能问答 · 12 张画板</h3>
+<p>打开<a href="site/index.html#/3421:10521" target="_blank">智能问答</a>，保留默认输入，点击圆形发送箭头即可推进示例。复合检索可依次查看构件标注、量性评价和修复对比。输入新词会检索本地资料，上传图片仅做预览。屏幕中的识别、评分、修复和生成结果来自原型示例，不代表模型处理了用户上传的图片。</p>
+<p>设计稿里有两张「智能问答1-3」。<a href="site/index.html#/3421:15943" target="_blank">3421:15943</a> 是智能生成入口，<a href="site/index.html#/3421:10384" target="_blank">3421:10384</a> 是识别任务。桌面初始页「智能生成」文字原连线指向 1-2，保留了这个目标。可从模式选择或页面索引直达生成入口。</p>
+<aside>核对跳转可在 WPS 或 Excel 打开 <a href="原型连线.tsv">原型连线.tsv</a>，分隔符选制表符。首版提取 198 条点击导航、1 条拖动导航和 154 条悬停变化。总数含重复出现的组件实例。地图、真实输入控件和手机布局采用网页交互。转场按连线时长和缓动近似实现，玻璃效果和 Figma 智能动画在不同浏览器上会有差异。</aside>
+</section>
+<section id="update"><h2><small>03</small>把 Figma 修改同步到网页</h2>
+<ol>
+<li>在 Figma 桌面端进入<a href="https://www.figma.com/design/wNGzuzuKk2CZiPRltjMUAe/?node-id=3421-9673">原始设计文件</a>，在「页面纯净版」中编辑。尽量修改原图层、原组件，保留画板名称和节点 ID。</li>
+<li>选择 <b>File → Save Local Copy…</b>，等图片和视频完整下载。请勿选择「Save without images」。把完整的 <code>.fig</code> 保存到当前交付包内的 <b>设计稿</b> 文件夹，可以按日期另存。脚本按最后修改时间读取最新副本。</li>
+<li>双击 <b>03 一键同步设计稿.command</b>。看到画板、图片、视频和交互数量及「已构建」后检查页面。若先开了 04，保存完等几秒，使用 04 自动打开的那个标签页查看结果。</li>
+<li>检查 <a href="页面索引.html">页面索引</a> 和原型连线清单。重点复查改过的按钮、图文长短、视频和手机页面。确定要公开时，在工作台选择「发布当前预览」。日常可直接用「同步并发布」。</li>
+</ol>
+<p>完整同步的输入是本机的 .fig 副本。无需 Figma 令牌，不会改动云端原稿。只编辑云端、未另存副本时，本地网页不会更新。脚本会尝试提取可见桌面画板、普通图文、图片、MP4、位置、颜色和画板跳转。在同一页面下，宽度至少 1000、高度至少 500 的可见顶层 Frame 才会被纳入新画板。</p>
+<p>保留地图入口、现有五个技艺详情节点与图层名，尤其是 <code>Frame 32</code>、<code>Frame 44</code>、<code>Frame 45</code> 和「典型建筑检索列表」。批量重建 ID、调整组件层级、修改业务字段、增加复杂变体、条件逻辑、3D 或新增业务流程，需要开发人员调整 <code>scripts/catalog.mjs</code>、<code>src</code> 和测试。Figma 本地格式变化可能需要升级解析脚本。</p>
+<p>同步会更新 <code>data/design.json</code>、<code>data/catalog.json</code> 和连线清单。旧版移入 <code>备份/时间戳</code>。需要恢复时先停止 04，把该次备份里的两个 JSON 复制回 data、TSV 复制回根目录，然后执行 <code>npm run build</code>。媒体按内容名称保留，重新同步时会复用已有文件。</p>
+</section>
+<section id="local"><h2><small>04</small>没有后端时，怎样修改介绍和图片</h2>
+<p>用文本编辑器打开 <a href="data/overrides.json">data/overrides.json</a>，只填需要改的字段，保留合法的 JSON。以下写法可单独更新出丁墙的内容。将示意文字换成审核过的资料，把图片放到 <code>site/media</code>。保存后在项目目录执行 <code>npm run build</code> 并刷新。</p>
+<pre>{
+  "crafts": {
+    "chuding": {
+      "summary": "这里填写出丁墙的介绍",
+      "process": "这里填写审核后的工艺流程",
+      "drawing": "media/chuding-detail.webp"
+    }
+  }
+}</pre>
+<p>用同样方法可在 <code>buildings</code> 按建筑 ID、在 <code>documents</code> 按资料 ID、在 <code>regions</code> 按画板 ID 覆盖。对象仅合并第一层，数组整体替换。内置内容先读设计稿，再应用本地修订。服务端返回的对应集合优先。同步脚本会保留 overrides 文件，直接修改的 catalog 会被下次同步覆盖。</p>
+</section>
+<section id="demo"><h2><small>05</small>先让网页从本地数据库读一次</h2>
+<ol>
+<li>双击 <b>05 数据库联调.command</b>。首次运行会根据样例和本地修订创建 <code>data/demo.sqlite</code>。演示服务器只监听本机，只提供读取，停掉后数据库文件仍在。</li>
+<li>在自动打开的网页进入「营造技艺」详情。按 <b>⌘ + ⌥ + I</b> 打开 Chrome 开发者工具，切换到「网络」，刷新页面，筛选 <code>api/v1</code>。应看到 catalog 和对应技艺请求。</li>
+<li>用浏览器打开 <a href="http://127.0.0.1:5194/api/v1/crafts/yanwei">燕尾脊接口示例</a>。若窗口提示端口不是 5194，请按终端实际地址替换。成功时会看到名称、介绍、流程、案例及媒体路径。</li>
+<li>需要检查数据库内容时，在项目目录执行下面的命令。示例把每项资料存为一条 JSON 记录，正式数据库可根据项目情况另行设计表结构。</li>
+</ol>
+<pre>sqlite3 data/demo.sqlite "SELECT kind, id, json_extract(body,'$.name') FROM content WHERE kind='crafts'"</pre>
+<p>已有的示例库不会因同步自动重置。要按新资料重新初始化，请先关掉 05，把 <code>data/demo.sqlite</code> 改名保留，再启动 05。演示模式临时将接口指向本机，并关闭自动回退和在线 AI。查看真实服务时使用 02。</p>
+</section>
+<section id="api"><h2><small>06</small>接入团队数据库</h2>
+<p>交给后端同事 <a href="data/catalog.json">data/catalog.json 完整样例</a>、<a href="site/config.js">site/config.js</a> 和本手册。浏览器请求 HTTP 接口，由后端服务负责数据库查询、认证和文件授权。数据库地址、密码、模型密钥只放在服务端。</p>
+<ol>
+<li>后端先实现目录和技艺详情，保持下表字段一致。默认接收 JSON 对象或包在 <code>{"data": ...}</code> 内的对象。字段不同可在 <code>src/api.js</code> 的 request、load 或 entry 中做映射。</li>
+<li>只修改生效文件 <code>site/config.js</code> 中以下几项，保留文件中原有的其他设置。已有的 config.js 不会被构建覆盖，<code>public/config.js</code> 仅是默认模板。</li>
+</ol>
+<pre>apiBase: 'https://你的接口域名/api/v1',
+fallback: false,
+enableAI: false,
+timeout: 8000,</pre>
+<p>如果前端与后端共用域名，可填 <code>apiBase: '/api/v1'</code> 并在网关把该路径转到后端，02 自带的静态服务器没有代理。跨域时请让后端允许实际页面来源、GET 和 POST，以及需要的请求头。若使用 Cookie 登录，需在后端与 <code>src/api.js</code> 中共同配置凭证和跨域策略。</p>
+<ol start="3">
+<li>用 02 重开网站并刷新。查看网络面板的状态码和返回体。将服务器的一条测试技艺名称改成可识别的测试值，刷新后确认页面变化，再恢复该值。</li>
+<li>若服务器路径不同，修改 <code>routes</code>，保留 <code>{id}</code> 占位。<code>fallback: true</code> 允许网络失败时使用本地样例，联调和正式部署建议设为 false。将 apiBase 改回空字符串即可恢复纯本地预览。</li>
+</ol>
+</section>
+<section id="fields"><h2><small>07</small>接口与字段对照</h2>
+<p>下表为 apiBase 之后的相对路径。静态文件可用相对于网页入口的 <code>media/...</code>，后端文件建议使用浏览器能访问的完整 HTTPS 地址。空列表传 <code>[]</code>，暂无图片或视频时传空字符串。</p>
+<table>
+<tr><th>请求</th><th>用途与返回内容</th></tr>
+<tr><td><code>GET /catalog</code></td><td>加载网站时读取一次。返回 <code>crafts</code>、<code>buildings</code>、<code>documents</code>、<code>regions</code> 四个数组，以及 <code>provinces</code>、<code>pages</code> 两个对象。请以 catalog.json 为准。目录较大时可将详情放在下一层请求中。</td></tr>
+<tr><td><code>GET /crafts/{id}</code></td><td>进入技艺详情时读取。返回下方的技艺对象。可只返回与目录不同的字段。<code>cases</code> 和 <code>gallery</code> 可变长。</td></tr>
+<tr><td><code>GET /buildings/{id}</code></td><td>打开没有指定跳转画板的建筑，或有 buildingId 的案例时加载。字段有 id、name、location、description、image、tags、resources。建筑 tags 使用斜杠分隔的文字。指定 frame 时直接跳至该画板。</td></tr>
+<tr><td><code>GET /provinces/{id}</code></td><td>通用省级详情按六位行政区代码查询，如 340000。返回 <code>name</code>、<code>summary</code> 和 <code>items</code> 建筑数组。没有资料也可返回 <code>{"items":[]}</code>。福建默认打开专属画板。</td></tr>
+<tr><td><code>POST /ask</code></td><td>仅在 apiBase 已填写且 enableAI 为 true 时启用。接收 multipart/form-data，字段为 question、mode 和可选文件 image。最长等待 120 秒。返回 <code>{"answer":"回复文字","image":"可选图片地址"}</code>。后端负责文件验证、模型调用和访问控制。SQLite 示例不含模型。</td></tr>
+</table>
+<h3>营造技艺详情示例</h3>
+<pre>{
+  "id": "yanwei",
+  "frame": "3421:9908",
+  "name": "燕尾脊",
+  "summary": "技艺简介",
+  "process": "经审核的工艺流程",
+  "poster": "https://example.com/cover.webp",
+  "video": "https://example.com/craft.mp4",
+  "drawing": "https://example.com/drawing.webp",
+  "gallery": ["https://example.com/detail.webp"],
+  "cases": [
+    {
+      "id": "case-1",
+      "buildingId": "building-1",
+      "name": "建筑名",
+      "description": "建筑说明",
+      "image": "https://example.com/case.webp"
+    }
+  ]
+}</pre>
+<p class="detail">example.com 为字段示意，请替换为实际服务地址。案例可直接给出详情，也可通过 buildingId 请求完整建筑。若新增技艺，目录中使用唯一英文短 ID，未填 frame 时可从技艺详情右上角下拉菜单进入通用详情模板。</p>
+<table>
+<tr><th>技艺和主键</th><th>画板</th></tr>
+<tr><td>燕尾脊　yanwei</td><td><a href="site/index.html#/3421:9908">营造技艺页6 · 3421:9908</a></td></tr>
+<tr><td>红瓦屋面　hongwa</td><td><a href="site/index.html#/3421:10048">营造技艺页7 · 3421:10048</a></td></tr>
+<tr><td>出丁墙　chuding</td><td><a href="site/index.html#/3421:9943">营造技艺页8 · 3421:9943</a></td></tr>
+<tr><td>绿釉花窗　huachuang</td><td><a href="site/index.html#/3421:9978">营造技艺页9 · 3421:9978</a></td></tr>
+<tr><td>山墙灰塑　huisu</td><td><a href="site/index.html#/3421:10013">营造技艺页10 · 3421:10013</a></td></tr>
+</table>
+<h3>其他模块的扩展位置</h3>
+<ul>
+<li><b>地区和构件</b>　regions 每项按 frame 匹配，title 和 summary 更新标题与正文，items 按图层 id 匹配。children 按示例顺序填字符串，或填 <code>{"name":"新技艺","frame":"craft/new-id"}</code>。增加或减少圆形菜单槽位时需同步修改组件。</li>
+<li><b>文献</b>　documents 每项使用 id、name、type、description、region、tags 字符串数组、summary、image 和 url。预览和搜索走目录数据，原文链接使用 http 或 https。</li>
+<li><b>省份跳转</b>　可在 provinces 中按省份代码指定目标。例如 <code>{"350000":{"frame":"3421:9810"}}</code>。需使用已存在的画板 ID。</li>
+<li><b>其他页面图文</b>　pages 按画板 ID 和图层 ID 替换普通文字或图片，例如 <code>{"3421:10324":{"3421:10328":{"text":"新介绍"}}}</code>。数字基因、技艺详情等有专用控件时优先用相应业务字段。村落详情可在 <code>pages["3421:10274"].layers</code> 按「坡度」「坡向」等标签给出图层图片 URL。暂时没有真实高程和气候图层。</li>
+</ul>
+</section>
+<section id="map"><h2><small>08</small>地图配置与范围</h2>
+<p>地图使用 <a href="https://leafletjs.com/reference">Leaflet</a> 和单层 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 在线底图。省市点击范围来自阿里云 DataV 的<a href="https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json">全国省界</a>和<a href="https://geo.datav.aliyun.com/areas_v3/bound/350000_full.json">福建市界</a>，保存在 public/geo 目录。选区用于交互，地理信息仅供展示。</p>
+<p>不再载入设计稿中的地图截图。无法访问底图服务时，请检查网络或通过「选省」继续。修改 <code>site/config.js</code> 的 tiles、attribution 和 attributionUrl 可更换地图服务和署名。瓦片地址需支持 Leaflet 的 <code>{z}/{x}/{y}</code> 格式。请与供应商核对坐标系和授权范围。</p>
+<p>推广前请核对<a href="https://operations.osmfoundation.org/policies/tiles/">瓦片服务使用说明</a>、影像和数据授权以及项目适用的地图展示要求，选用适合实际访问量的服务并保留署名。</p>
+</section>
+<section id="release"><h2><small>09</small>源码、测试与部署</h2>
+<p>前端使用 JavaScript、HTML、CSS、Leaflet 和 esbuild。同步依赖 kiwi-schema、fflate、sharp 和 Node.js 内置压缩模块。示例数据库使用 Node.js 内置 SQLite。<a href="README.md">README.md</a> 列出源码位置和命令。</p>
+<p>在访达选中交付文件夹，打开其「服务 → 新建位于文件夹位置的终端窗口」。也可打开终端输入 <code>cd </code>，把文件夹拖到终端再回车。</p>
+<pre>npm ci                         # 仅全新环境安装依赖
+npm start                      # 本机预览
+npm run demo                   # 另开 SQLite 联调
+npm run sync                   # 导入最新完整副本并构建
+node scripts/server.mjs --watch
+npm run build                  # 仅从已有数据重新构建
+npm run export:web             # 仅导出独立静态目录
+npm run studio                 # 打开工作台
+npm run publish:github         # 导入副本并更新 GitHub Pages
+npm run github:status          # 检查公开入口和版本
+npm run check:online           # 真实 Chrome 浏览 GitHub Pages
+npm run publish:site           # 与 08 相同，仅更新旧 Sites 站点
+npm run site:status            # 查看旧 Sites 站点版本
+npm test                       # 校验画板、媒体、同步字段和示例库
+npm run check                  # 使用本机 Chrome 运行交互测试</pre>
+<h3 id="online">GitHub Pages 发布与恢复</h3>
+<p>网站公开目录为 main 分支的 <code>/docs</code>。仓库 Settings → Pages 中应选 Deploy from a branch、main、/docs。入口是 docs/index.html，保留 .nojekyll 与 version.json。<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">官方说明</a>。如果再修改用户名，核对仓库编号后更新 scripts/network.mjs 的 repo，并更正 07、说明文件和后端允许的来源。工作台会检查实际仓库编号，防止向同名的新仓库误传。</p>
+<p>工作台只提交生成的 docs、site、data 下三份 JSON、页面索引与连线清单。发布会公开这些文件的内容，包括网页使用的素材和 site/config.js。不要放入未公开资料、密钥或密码。GitHub 仓库还包含开发源码和工作台，手动开发时另外提交源码更改。工作台通过 GitHub CLI 读取当前登录账号，使用普通 Git 推送。完整设计稿、数据库和登录凭据不在自动上传范围内。</p>
+<p><b>恢复某版</b>　如果只是设计稿改错，在 Figma 恢复所需版本，重新另存为最新副本并发布。需要同时恢复配置、数据或脚本时，请由维护者在已同步的独立 Git 克隆中核对历史，使用 <code>git revert</code> 撤销对应提交后推送，再下载最新版工作台。不要强制推送。旧内容可能留在公开历史中，若误放密钥应立即撤销并轮换。</p>
+<p><b>数据库</b>　GitHub Pages 仅提供静态页面。数据库留在后端服务中，开放 HTTPS API，允许来自 <code>https://jarvis24ja.github.io</code> 的请求。按第 05 至 07 节完成本机验证，改好 site/config.js 后点「发布当前预览」。网站内不要填写数据库账号、密钥或本机 localhost 地址。</p>
+<h3>以下 08 操作只适用于旧网址</h3>
+<aside>旧站另行保留。以下的 08、site:status、签名、回退都只管理原 chatgpt.site 站点，不更新 GitHub Pages。日常分享请使用本手册顶部的 GitHub Pages 网址。</aside>
+<ol>
+<li>在 Figma 里编辑「页面纯净版」。选 File → Save local copy…，将完整 <code>.fig</code> 存入桌面「云构网站工作台/设计稿」。可以使用新文件名。等待素材下载和文件保存完成。</li>
+<li>在同一个交付包双击 <b>08 一键同步到线上.command</b>。它会直接使用最后修改的副本，导入设计、备份生成数据、构建、运行检查、导出、签名并上传。之前的 03、04、06 都可跳过。运行时不要同时改稿或关闭终端。</li>
+<li>看到「已核对公开网站」与版本号后，默认浏览器会打开 <a href="https://yungou-heritage-atlas.fairypatio32.chatgpt.site">原来的公开网址</a>。已打开的旧标签页需刷新。若提示内容相同，说明当前导出的文件和线上一致。</li>
+</ol>
+<aside>08 会把网页及其中使用的图片、视频、示例数据和 <code>site/config.js</code> 发布给所有访客。不要放入内部资料或后端密钥。原始 .fig、本地备份、SQLite 文件、签名私钥和开发工具不会上传。只想预览时用 03 或 04。</aside>
+<h3>失败、重试和撤回</h3>
+<p>上传只发送缺少的文件，全部核对后才切换。若在上传时断网，保持当前网页不变，恢复网络后重新双击 08。若刚切换时断网，可能已上线，可用 <code>npm run site:status</code> 核对版本号。重复发布相同内容会保留原有的回退点。若看到「已有发布任务」，先确认终端内所有发布程序已退出，再在「发布」里用 ⌘ + Shift + . 显示隐藏文件，把残留的 <code>.online.lock</code> 移出该目录后重试。</p>
+<p>要撤回一次已成功的更新，在项目根目录运行 <code>node scripts/publish.mjs rollback</code>。这将交换线上当前版与上一版，网址保持不变。首次上线还没有上一版。回退只改线上，记得修正本机稿件后再运行 08。若需要更早的版本，请保存好相应的 .fig 副本，重新另存到设计稿目录后双击 08。</p>
+<h3>这台 Mac 的发布授权</h3>
+<p>本机依赖 Node.js 和系统 Python 3，已配置。私钥保存在当前账号的 <code>~/Library/Application Support/云构发布</code>，只能在这台 Mac 上持有对应密钥的账号下发布。请勿把私钥附在 ZIP 里，或运行来自他人的不可信项目脚本。移机请先安全备份私钥，恢复到新账号相同位置并将该文件权限设为 600。私钥若丢失或泄露，站点所有者需重新配置签名公钥并更新站点服务。</p>
+<p>收到验签错误时，先检查系统时间和网络。脚本仅更新现有网站的内容和前端资源。站点使用 Sites 和 R2 保存版本及文件，当前和上一版可浏览，历史素材不会被自动删除。若有保密要求，不能用简单回退替代清理。单文件最大 32 MiB，每版最多 1500 个文件。替换原片后，Mac 会用 avconvert 制作新视频副本。新增复杂交互或大改图层结构仍可能需要更新代码，见第 03 节。真实业务后端另按第 06 节接入。</p>
+<h3>自行托管</h3>
+<p>改了源码或 overrides 后执行 build。改了 site/config.js 只需刷新。正式部署时，将 <b>新生成的独立网站目录里的文件</b> 整体发布到静态服务器或对象存储，入口为 index.html。后端独立部署。请保留 media、images、config.js、授权文件和相对路径。建议让服务器支持 MP4 的字节范围请求，HTML、app.js 和配置文件在更新后需重新校验缓存。</p>
+<aside>桌面文件夹保留本机依赖和原始 .fig。便携 ZIP 包含建好的网站、素材、完整业务源码、锁文件、同步脚本、测试和说明，不含独立的原始 .fig、本机依赖、备份或演示数据库。请不要将 .fig、数据库文件、备份和内部配置发布到网站。若素材原件不再使用，发布前核对 site/media 中是否残留旧版本文件。</aside>
+</section>
+<section id="help"><h2><small>10</small>常见问题</h2>
+<h3>工作台和 GitHub Pages</h3>
+<table><tr><th>情况</th><th>处理</th></tr>
+<tr><td>别人打不开</td><td>核对分享的是完整 <a href="https://jarvis24ja.github.io/yungou/">GitHub Pages 地址</a>，包括末尾的 /yungou/。用浏览器无痕窗口测试。若特定网络无法访问 GitHub，可发送访客包。</td></tr>
+<tr><td>提示未登录或权限不足</td><td>浏览器登录与 GitHub CLI 授权分开。用 <code>gh auth status</code> 核对本机账号，必要时点「登录 GitHub」。仓库写权限和 Figma 稿件权限分别授予。</td></tr>
+<tr><td>网络中断、EOF、超时</td><td>先用浏览器打开 github.com 和 api.github.com。Mac 版会尝试沿用系统 HTTPS 代理。确认网络正常后先点「检查上线」，再看仓库最近一次提交。未提交时可重新发布当前预览。</td></tr>
+<tr><td>提交完成，网站暂未变化</td><td>等 Pages 构建完成后再点「检查上线」，核对版本。查看仓库 Actions 中的 Pages 运行结果，必要时刷新缓存。未确认前不要反复推送。</td></tr>
+<tr><td>文件夹中有多个版本</td><td>只保留准备发布的副本在「设计稿」，其他版本移到独立备份。请核对工作台显示的时间和文件大小。完整导入会覆盖生成数据，应先保存手工修改。</td></tr>
+<tr><td>素材太大或缺失</td><td>重新保存含完整素材的 .fig。检查 site/media 和视频编码，单个发布文件需在 32 MiB 以内。Mac 导出时可自动压缩，其他环境可先准备较小 MP4。</td></tr></table>
+<h3>旧站访客遇到 Cloudflare 拦截页</h3>
+<p>出现 “Sorry, you have been blocked” 时，记下这次请求的 <a href="https://developers.cloudflare.com/fundamentals/reference/cloudflare-ray-id/">Cloudflare Ray ID</a>、访问时间、时区、浏览器和网络类型。截图时请遮住 IP 及无关资料。可通过 <a href="https://help.openai.com/">OpenAI 帮助中心</a> 提交给平台核查。反复执行 08 不会改变平台规则。</p>
+<p><b>交给访客</b>　09 打包当前本地内容，无需登录原站。要更新设计稿请先用 03；若已用工作台同步，可直接双击 09。取对应「分享」目录下的「云构访客版.zip」，解压后其中只有 Yungou.html。用电脑浏览器打开，建议先保存文件，避免在聊天工具中直接预览。图文、视频和本地演示包含在内。在线底图仍依赖网络，不能加载时可点击「选省」。此文件为发送时的版本，更新后需要重发。</p>
+<p><b>交给静态托管服务</b>　同目录下的「云构静态网站.zip」只含网页运行所需文件。网站根目录为解压后的 index.html 所在目录。托管前请核对公开内容和 config.js。09 不上传数据，也不会改变原站。08 仍只更新原有的 Sites 站点。</p>
+<table>
+<tr><th>发生的情况</th><th>处理办法</th></tr>
+<tr><td>打开后白屏、没有图片</td><td>先解压再打开 01。确认与 site 文件夹在同一级，不要单独移动 HTML。用 02 重新打开，用 ⌘ + Shift + R 强制刷新。</td></tr>
+<tr><td>Mac 无法运行 .command</td><td>可以先用 01 看页面。检查脚本来源后在项目目录运行对应的 npm 命令。执行权限丢失时可在项目目录运行 <code>chmod +x ./*.command</code>。</td></tr>
+<tr><td>找不到 node、sharp 或 esbuild</td><td>先用 <code>node -v</code> 确认 Node 版本。按 <a href="https://nodejs.org/zh-cn/download">Node.js 安装页</a> 安装兼容版本后重新打开终端。在新电脑按锁文件运行 <code>npm ci</code>，避免混用不同系统的原生依赖。</td></tr>
+<tr><td>同步没生效</td><td>确认编辑的文件和保存目录属于同一份交付包。确认是完整 .fig，最新文件没有存到「下载」里。检查终端是否报错，关掉 04 后运行 03。若连了后端，接口值可能覆盖本地文字。</td></tr>
+<tr><td>同步报错或内容错位</td><td>检查「页面纯净版」名称、核心画板和图层 ID、母版及素材。请仅导入可信的项目副本。若大幅改版，先用备份恢复，再由开发人员更新映射脚本。</td></tr>
+<tr><td>地图加载慢或选不中</td><td>检查网络，刷新线上版或用 02 打开。点击「选省」可以直接进入对应地区。小面积地区可放大后点击。</td></tr>
+<tr><td>刚更新资料却仍见旧值</td><td>确认是否打开 05 的持久化样例库，或另一个端口的旧副本。检查 apiBase 和 fallback。用浏览器网络面板对比实际 JSON。</td></tr>
+<tr><td>接口 404、跨域或请求超时</td><td>先直接访问目录接口。核对根地址、路径和 id。检查 HTTPS 页面是否调用 HTTP，以及服务端是否允许当前来源。确认返回 JSON，排除返回登录页的情形。</td></tr>
+<tr><td>视频无法播放</td><td>检查 site/media 中是否保留原 MP4，或服务地址是否可访问。用 02 检查，服务器需正确返回 video/mp4。换用兼容浏览器或让素材方提供 H.264 MP4。</td></tr>
+<tr><td>上传后没有真实分析结果</td><td>原型演示只预览图片。接好问答接口后开启 enableAI。JPG、PNG、WebP 单张最多 10 MB。确认选用的是 02，非 05 演示服务。</td></tr>
+<tr><td>想把网站发给同事</td><td>发送 <a href="https://jarvis24ja.github.io/yungou/">https://jarvis24ja.github.io/yungou/</a> 即可。127.0.0.1 地址只能在本机访问。</td></tr>
+</table>
+</section>
+<footer>云构 · 网站交付手册　　<a href="site/index.html">首页</a>　　<a href="页面索引.html">页面索引</a>　　<a href="#start">返回顶部</a><br>可在浏览器用 ⌘ + P 打印本手册或存为 PDF。</footer>
+</article></main></body></html>

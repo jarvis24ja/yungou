@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="yungou" content="__SESSION__" />
+    <title>云构 · 网站工作台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V4h7l3 3h9v13H2zM2 10h19" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="14" rx="2" />
+        <path d="M4 16H2V2h13v2" />
+      </symbol>
+      <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H4v20h16V8l-6-6Zm0 0v6h6M8 13h8m-8 4h5" /></symbol>
+      <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V2M6 8l6-6 6 6M3 15v6h18v-6" /></symbol>
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M1 12Q12-6 23 12 12 30 1 12Z" />
+        <circle cx="12" cy="12" r="3.7" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 21Q7 18 2 19V4q5-1 10 2 5-3 10-2v15q-5-1-10 2Zm0-15v15" />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m6-6-6 6-6-6M3 16v5h18v-5" /></symbol>
+      <symbol id="gh" viewBox="0 0 24 24">
+        <path
+          d="M9 22v-4c-5 1-5-2-7-3m13 7v-4c0-1-.3-1.5-1-2 4-.5 7-2 7-7 0-1-.5-2.5-1.6-3.5.6-1.1.6-2.1.1-3.5-1 0-2 .2-4 1.5a14 14 0 0 0-7 0C6.5 2.2 5.5 2 4.5 2 4 3.4 4 4.4 4.6 5.5 3.5 6.5 3 8 3 9c0 5 3 6.5 7 7-.7.5-1 1-1 2"
+        />
+      </symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M2 12h20M12 2a15 15 0 0 0 0 20 15 15 0 0 0 0-20Z" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg class="seal" viewBox="0 0 40 40">
+            <path d="M5 12Q16 16 20 6q4 10 15 6M4 18h32M8 23h24M13 23l-4 9h18l-4-5M31 23v10" /></svg
+          >云构<span>网站工作台</span>
+        </div>
+        <div class="links">
+          <a id="preview" target="_blank" rel="noopener"
+            ><svg><use href="#eye" /></svg>预览网站</a
+          ><button data-open="guide">
+            <svg><use href="#book" /></svg>使用说明
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="overline"><i></i> 中国传统建筑数字基因库</div>
+        <h1>建筑院设计</h1>
+        <p>页面纯净版 <span>·</span> <b id="count">—</b> 张画板</p>
+        <a class="fig" id="figma" target="_blank" rel="noopener"
+          ><svg viewBox="0 0 20 30" class="logo">
+            <path fill="#f24e1e" d="M5 0h5v10H5a5 5 0 1 1 0-10" />
+            <path fill="#ff7262" d="M10 0h5a5 5 0 0 1 0 10h-5z" />
+            <path fill="#a259ff" d="M5 10h5v10H5a5 5 0 0 1 0-10" />
+            <circle fill="#1abcfe" cx="15" cy="15" r="5" />
+            <path fill="#0acf83" d="M5 20h5v5a5 5 0 1 1-5-5" /></svg
+          >打开 Figma <svg><use href="#out" /></svg
+        ></a>
+      </section>
+      <div class="grid">
+        <section class="panel primary">
+          <div class="row">
+            <h2>同步设计稿</h2>
+            <div class="switch" role="group" aria-label="同步方式">
+              <button aria-pressed="true" id="full">完整副本</button
+              ><button aria-pressed="false" id="cloud">云端文字</button>
+            </div>
+          </div>
+          <div id="local-box">
+            <p class="hint">
+              在 Figma 里将完整副本存入「设计稿」文件夹。<br />工作台会自动选择最近保存的 .fig。
+            </p>
+            <div class="file">
+              <div class="badge">
+                <svg><use href="#file" /></svg>
+              </div>
+              <div class="grow"><strong id="filename">正在读取…</strong><small id="timestamp"></small></div>
+              <button class="text" data-open="folder">
+                <svg><use href="#folder" /></svg>打开目录
+              </button>
+            </div>
+          </div>
+          <div id="cloud-box" hidden>
+            <p class="hint">仅更新现有画板中 ID 匹配的文字。图片、布局和跳转请使用完整副本。</p>
+            <label for="fig-token">Figma 只读令牌 <small>仅用于本次请求，不保存</small></label>
+            <input
+              id="fig-token"
+              type="password"
+              autocomplete="off"
+              placeholder="需要 file_content:read 权限"
+              spellcheck="false"
+            />
+          </div>
+          <div class="buttons">
+            <button id="publish" class="main job">
+              <svg><use href="#upload" /></svg>同步并发布
+            </button>
+            <button id="import" class="secondary job">
+              <svg><use href="#eye" /></svg>仅同步预览
+            </button>
+          </div>
+          <div class="smallrow">
+            <small>发布后，公开网址保持不变。</small
+            ><button class="text job" data-task="publish-current">发布当前预览</button>
+          </div>
+        </section>
+        <section class="panel target">
+          <div class="row">
+            <h2>公开网站</h2>
+            <span id="status" class="tag">待检查</span>
+          </div>
+          <div class="url">
+            <a id="site" target="_blank" rel="noopener">正在读取…</a
+            ><button id="copyurl" aria-label="复制网站链接" title="复制网站链接">
+              <svg><use href="#copy" /></svg>
+            </button>
+          </div>
+          <div class="row check">
+            <small id="version">读取版本…</small><button class="text job" data-task="check">检查上线</button>
+          </div>
+          <a id="gene" target="_blank" class="text" rel="noopener"
+            >数字基因 · 文献库 <svg><use href="#out" /></svg
+          ></a>
+          <div class="repo-row">
+            <svg><use href="#gh" /></svg>
+            <div class="grow">
+              <a id="repo" target="_blank" rel="noopener"
+                ><span id="repo-name">GitHub</span> <svg><use href="#out" /></svg></a
+              ><small id="user">正在检测 GitHub 权限</small>
+            </div>
+            <button class="text job" id="connect" data-task="account">检查连接</button>
+          </div>
+        </section>
+      </div>
+      <section class="panel log">
+        <div class="row">
+          <h2>操作记录</h2>
+          <button class="text" id="toggle" aria-expanded="false">展开详情</button>
+        </div>
+        <div id="progress" role="status">
+          <i></i>
+          <div class="grow">
+            <strong id="summary">准备就绪</strong>
+            <p id="message">你可以先在本机预览，确认后再发布。</p>
+          </div>
+          <a id="result" class="text" target="_blank" rel="noopener" hidden>查看结果 ↗</a>
+        </div>
+        <div id="device" hidden>
+          <a target="_blank" rel="noopener" href="https://github.com/login/device">前往 GitHub 授权 ↗</a
+          >　输入本次代码 <b></b>
+        </div>
+        <pre hidden id="detail"></pre>
+      </section>
+      <footer>
+        <div class="links">
+          <button class="job" data-task="share">
+            <svg><use href="#download" /></svg>生成访客包</button
+          ><a href="/visitor.zip" hidden id="download" download>下载访客包</a
+          ><button data-open="index">页面索引</button>
+        </div>
+        <a id="tool" class="text"
+          >下载工作台源码 <svg><use href="#out" /></svg
+        ></a>
+      </footer>
+    </main>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+从 Figma 的《建筑院设计》选择 File → Save local copy，等待完整素材下载，保存完整 .fig 到这个目录。
+
+双击上层的「打开云构工作台.command」，点击「同步并发布」，或双击「一键发布到 GitHub.command」。
+默认按文件修改时间选最新的完整副本，仅从「页面纯净版」导出内容。请保留关键节点 ID。
+
+GitHub Pages 网址为 https://jarvis24ja.github.io/yungou/ 。完整 .fig 留在本机。
+03 和 04 仅供预览。08 只更新旧 chatgpt.site 网址。
